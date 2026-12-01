@@ -1,0 +1,15 @@
+Validação inicial do laboratório
+
+> docker compose run --rm cliente
+Consulta DNS de intranet.techsolutions.test em 172.28.42.53
+Server:		172.28.42.53
+Address:	172.28.42.53:53
+
+Name:	intranet.techsolutions.test
+Address: 172.28.42.80
+
+Teste HTTP http://intranet.techsolutions.test/
+OK: DNS retornou 172.28.42.80 e a intranet foi acessada pelo nome.
+
+> curl.exe --fail --silent --show-error --output NUL --write-out "HTTP pelo host: %{http_code}\n" http://127.0.0.1:8080/
+HTTP pelo host: 200

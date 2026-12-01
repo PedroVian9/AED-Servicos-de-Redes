@@ -1,0 +1,5 @@
+techsolutions.test:53 {
+    errors
+    log
+    file /etc/coredns/db.techsolutions.test
+}

@@ -1,0 +1,12 @@
+$ORIGIN techsolutions.test.
+$TTL 300
+@ IN SOA dns.techsolutions.test. hostmaster.techsolutions.test. (
+    2026120101 ; serial
+    3600       ; refresh
+    600        ; retry
+    86400      ; expire
+    300        ; minimum
+)
+@        IN NS dns.techsolutions.test.
+dns      IN A  172.28.42.53
+intranet IN A  172.28.42.80
