@@ -4,6 +4,8 @@ Registrem as capturas durante a execução da atividade e incluam uma breve lege
 
 A [saída da validação inicial](validacao-inicial.txt) registra a consulta DNS, o acesso à intranet pelo nome e a resposta HTTP do computador anfitrião.
 
+As duas primeiras imagens são prints do console do PowerShell com os comandos executados.
+
 | Arquivo | Conteúdo | Responsável |
 | --- | --- | --- |
 | [01-servicos.png](01-servicos.png) | CoreDNS e Nginx ativos no `docker compose ps` em 01/12/2026 | Pedro |
