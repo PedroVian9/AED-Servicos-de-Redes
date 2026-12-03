@@ -1,57 +1,1681 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Intranet | TechSolutions Informática</title>
-  <style>
-    :root {
-      font-family: system-ui, sans-serif;
-      color: #163047;
-      background: #f0f6fa;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSolutions Informática — Intranet</title>
+    <style>
+        /* ==========================================================================
+           SISTEMA EDITORIAL SOBRIO (PLANO, LIMPO E SEM DEPENDÊNCIAS EXTERNAS)
+           ========================================================================== */
+        :root {
+            --bg-page: #ffffff;
+            --bg-subtle: #f9fafb;
+            --bg-code: #f3f4f6;
+            --border-light: #e5e7eb;
+            --border-strong: #d1d5db;
 
-    body { margin: 0; }
-    header { color: #fff; background: #12344d; }
-    .conteudo { max-width: 58rem; margin: auto; padding: 1.5rem; }
-    nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
-    nav a { color: #bef4e8; text-underline-offset: 0.25em; }
-    h1 { margin: 1.5rem 0 0.5rem; }
-    section {
-      padding: 0.5rem 1.25rem;
-      margin-bottom: 1rem;
-      border: 1px solid #cadce6;
-      border-radius: 0.75rem;
-      background: #fff;
-    }
-  </style>
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+
+            --accent: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-subtle: #eff6ff;
+
+            --status-ok: #15803d;
+            --status-warn: #b45309;
+            --status-danger: #b91c1c;
+
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        code, pre, .mono {
+            font-family: var(--font-mono);
+            font-size: 0.86em;
+        }
+
+        code {
+            background-color: var(--bg-code);
+            padding: 0.14rem 0.36rem;
+            border-radius: 4px;
+            color: #1f2937;
+        }
+
+        /* ==========================================================================
+           FAIXA SUPERIOR DE TELEMETRIA / DNS (LINHA DISCRETA)
+           ========================================================================== */
+        .top-strip {
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            padding: 0.45rem 1.25rem;
+        }
+
+        .top-strip-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem 1.25rem;
+        }
+
+        .status-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.45rem 1rem;
+        }
+
+        .status-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .dot-live {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #16a34a;
+            display: inline-block;
+        }
+
+        .link-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 0;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .link-btn:hover {
+            color: var(--accent-hover);
+        }
+
+        /* ==========================================================================
+           CABEÇALHO E NAVEGAÇÃO POR ABAS SUBLINHADAS
+           ========================================================================== */
+        .site-header {
+            background-color: var(--bg-page);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 1.25rem 1.25rem 0;
+        }
+
+        .header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .site-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .site-subtitle {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        .header-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .tabs-scroll {
+            overflow-x: auto;
+            scrollbar-width: none;
+            margin: 0 -1.25rem;
+            padding: 0 1.25rem;
+        }
+
+        .tabs-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tabs-nav {
+            display: flex;
+            gap: 1.5rem;
+            min-width: max-content;
+        }
+
+        .tab-btn {
+            appearance: none;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.6rem 0 0.7rem;
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           CONTAINER EDITORIAL DE COLUNA ÚNICA (MAX-WIDTH: 960PX)
+           ========================================================================== */
+        .main-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Tipografia e Seções Planas */
+        .page-lead {
+            padding-bottom: 1.75rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .eyebrow {
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.25;
+            color: var(--text-primary);
+            margin-bottom: 0.65rem;
+        }
+
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        h3 {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.35rem;
+        }
+
+        .lead-text {
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            max-width: 74ch;
+        }
+
+        .section-block {
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        /* Linha de Indicadores Simples (Sem Cards) */
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .metric-val {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .metric-lbl {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.1rem;
+        }
+
+        /* Listas Editoriais e Itens Divididos por Linha */
+        .editorial-list {
+            list-style: none;
+        }
+
+        .editorial-list > li {
+            padding: 1rem 0;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .editorial-list > li:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .editorial-list > li:last-child {
+            padding-bottom: 0;
+        }
+
+        .item-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .item-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .bullet-list {
+            padding-left: 1.15rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .bullet-list li {
+            margin-bottom: 0.35rem;
+        }
+
+        .bullet-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Definição Chave-Valor Limpa */
+        .kv-list {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            border-top: 1px solid var(--border-light);
+            font-size: 0.9rem;
+        }
+
+        .kv-list dt, .kv-list dd {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .kv-list dt {
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .kv-list dd {
+            color: var(--text-primary);
+        }
+
+        /* Tabelas Editoriais Limpas (Apenas Linhas Horizontais) */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.87rem;
+        }
+
+        th {
+            padding: 0.65rem 0.75rem 0.65rem 0;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-strong);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.75rem 0.75rem 0.75rem 0;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-primary);
+            vertical-align: top;
+        }
+
+        tbody tr:hover {
+            background-color: var(--bg-subtle);
+        }
+
+        /* Botões Planos e Sóbrios */
+        .btn {
+            appearance: none;
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            border-radius: 6px;
+            padding: 0.45rem 0.85rem;
+            font-family: var(--font-sans);
+            font-size: 0.83rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .btn:hover {
+            background-color: var(--bg-subtle);
+            border-color: #9ca3af;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-sm {
+            padding: 0.28rem 0.6rem;
+            font-size: 0.78rem;
+        }
+
+        /* Formulário Plano */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.5rem 0.7rem;
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+        }
+
+        /* Barra de Busca e Filtros Discretos */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            max-width: 380px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .filter-chip {
+            background: none;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            padding: 0.32rem 0.65rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .filter-chip:hover {
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+
+        .filter-chip.active {
+            background-color: var(--bg-code);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Nota de Destaque Editorial (Borda Esquerda Fina) */
+        .callout {
+            border-left: 3px solid var(--border-strong);
+            padding: 0.6rem 0 0.6rem 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .callout.info {
+            border-left-color: var(--accent);
+        }
+
+        /* Fluxo DNS Textual Limpo */
+        .flow-line {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 0.85rem 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--text-primary);
+            margin-top: 0.5rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        /* Modal Minimalista */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 50;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: var(--bg-page);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            max-width: 620px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .modal-head {
+            padding: 0.9rem 1.25rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body {
+            padding: 1.25rem;
+        }
+
+        .pre-doc {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            color: var(--text-primary);
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        /* Toast Discreto */
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            background: #111827;
+            color: #ffffff;
+            padding: 0.6rem 0.95rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 60;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Rodapé */
+        .site-footer {
+            border-top: 1px solid var(--border-light);
+            padding: 1.5rem 1.25rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 720px) {
+            .metrics-row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .kv-list {
+                grid-template-columns: 1fr;
+            }
+            .kv-list dt {
+                padding-bottom: 0.15rem;
+                border-bottom: none;
+            }
+            .kv-list dd {
+                padding-top: 0;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header>
-    <div class="conteudo">
-      <strong>TechSolutions Informática</strong>
-      <h1>Intranet da TechSolutions</h1>
-      <nav aria-label="Setores">
-        <a href="#administrativo">Administrativo</a>
-        <a href="#financeiro">Financeiro</a>
-        <a href="#ti">TI</a>
-      </nav>
-    </div>
-  </header>
 
-  <main class="conteudo">
-    <section id="administrativo">
-      <h2>Administrativo</h2>
-      <p>Atendimento, cadastro de clientes e organização das rotinas internas.</p>
-    </section>
-    <section id="financeiro">
-      <h2>Financeiro</h2>
-      <p>Faturamento, pagamentos e controle das despesas da empresa.</p>
-    </section>
-    <section id="ti">
-      <h2>Tecnologia da Informação</h2>
-      <p>Desenvolvimento de sistemas, manutenção e suporte técnico aos colaboradores.</p>
-    </section>
-  </main>
+    <!-- ======================================================================
+         1. FAIXA DE STATUS DE INFRAESTRUTURA (DISCRETA E FUNCIONAL)
+         ====================================================================== -->
+    <div class="top-strip">
+        <div class="top-strip-inner">
+            <div class="status-group">
+                <span class="status-item"><span class="dot-live"></span> CoreDNS <code>172.28.42.53</code> (LAN <code>192.168.30.10</code>)</span>
+                <span class="status-item"><span class="dot-live"></span> Nginx <code>172.28.42.80</code></span>
+                <span class="status-item"><span class="dot-live"></span> Impressora <code>192.168.10.10</code></span>
+            </div>
+            <div>
+                <button type="button" class="link-btn mono" onclick="copyText('intranet.techsolutions.test')" title="Copiar domínio interno">
+                    intranet.techsolutions.test
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         CABEÇALHO E NAVEGAÇÃO POR ABAS SUBLINHADAS
+         ====================================================================== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-row">
+                <div>
+                    <div class="site-title">TechSolutions Informática</div>
+                    <div class="site-subtitle">Portal Interno de Operações, Documentação e Infraestrutura LAN</div>
+                </div>
+                <div class="header-meta">
+                    Escritório Único • 20 Colaboradores • 3 VLANs (/24)
+                </div>
+            </div>
+
+            <div class="tabs-scroll">
+                <nav class="tabs-nav" role="tablist" aria-label="Navegação da Intranet">
+                    <button type="button" class="tab-btn active" data-tab="tab-visao-geral" role="tab" aria-selected="true">Visão Geral</button>
+                    <button type="button" class="tab-btn" data-tab="tab-admin" role="tab" aria-selected="false">Administrativo (VLAN 10)</button>
+                    <button type="button" class="tab-btn" data-tab="tab-fin" role="tab" aria-selected="false">Financeiro (VLAN 20)</button>
+                    <button type="button" class="tab-btn" data-tab="tab-ti" role="tab" aria-selected="false">TI &amp; Suporte (VLAN 30)</button>
+                    <button type="button" class="tab-btn" data-tab="tab-rede" role="tab" aria-selected="false">Plano de Rede &amp; VLANs</button>
+                    <button type="button" class="tab-btn" data-tab="tab-diretorio" role="tab" aria-selected="false">Diretório (22)</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         CONTEÚDO PRINCIPAL (6 ABAS EM COLUNA ÚNICA EDITORIAL)
+         ====================================================================== -->
+    <main class="main-container">
+
+        <!-- ==================================================================
+             ABA 1: VISÃO GERAL & CARACTERIZAÇÃO DA EMPRESA
+             ================================================================== -->
+        <section id="tab-visao-geral" class="tab-panel active" role="tabpanel">
+            <div class="page-lead">
+                <span class="eyebrow">Perfil Institucional &amp; Operação</span>
+                <h1>Portal Corporativo TechSolutions Informática</h1>
+                <p class="lead-text">
+                    A <strong>TechSolutions Informática</strong> desenvolve sistemas sob medida, presta suporte técnico especializado e realiza manutenção de computadores. A operação ocupa um <strong>escritório único com 20 funcionários</strong> e um posto de trabalho dedicado por pessoa, segmentado em três sub-redes locais (VLANs).
+                </p>
+
+                <div class="metrics-row">
+                    <div>
+                        <div class="metric-val">20</div>
+                        <div class="metric-lbl">Funcionários e estações</div>
+                    </div>
+                    <div>
+                        <div class="metric-val">3 VLANs</div>
+                        <div class="metric-lbl">Segmentação /24</div>
+                    </div>
+                    <div>
+                        <div class="metric-val">Estático</div>
+                        <div class="metric-lbl">Endereçamento IP manual</div>
+                    </div>
+                    <div>
+                        <div class="metric-val">DNS + HTTP</div>
+                        <div class="metric-lbl">Serviços ativos em Docker</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Distribuição dos Setores em Tabela Limpa -->
+            <div class="section-block">
+                <h2>Estrutura Organizacional por Setor</h2>
+                <p class="section-desc">Distribuição de pessoal, atividades desenvolvidas e sub-redes correspondentes.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Setor</th>
+                                <th>Pessoas</th>
+                                <th>VLAN / Sub-rede</th>
+                                <th>Atividades Principais</th>
+                                <th>Acesso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Administrativo</strong></td>
+                                <td>5</td>
+                                <td>VLAN 10 — <code>192.168.10.0/24</code></td>
+                                <td>Atendimento ao cliente, cadastro de ordens de serviço, recepção e rotinas administrativas.</td>
+                                <td><button type="button" class="link-btn" onclick="switchTab('tab-admin')">Abrir setor</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Financeiro</strong></td>
+                                <td>5</td>
+                                <td>VLAN 20 — <code>192.168.20.0/24</code></td>
+                                <td>Faturamento, emissão de notas fiscais, pagamentos, folha e controle financeiro.</td>
+                                <td><button type="button" class="link-btn" onclick="switchTab('tab-fin')">Abrir setor</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TI</strong></td>
+                                <td>10</td>
+                                <td>VLAN 30 — <code>192.168.30.0/24</code></td>
+                                <td>Desenvolvimento de sistemas, manutenção de hardware, infraestrutura e suporte aos usuários.</td>
+                                <td><button type="button" class="link-btn" onclick="switchTab('tab-ti')">Abrir setor</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Mural de Avisos Internos -->
+            <div class="section-block">
+                <h2>Mural de Avisos Internos</h2>
+                <p class="section-desc">Comunicados operacionais e orientações de uso da infraestrutura compartilhada.</p>
+
+                <ul class="editorial-list">
+                    <li>
+                        <div class="item-header">
+                            <h3>Janela de Manutenção — Servidor Linux (DNS e HTTP)</h3>
+                            <span class="item-meta">Infraestrutura TI • Sábado, 14h às 16h</span>
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--text-secondary);">
+                            Será executada atualização preventiva de pacotes e verificação de registros no servidor <code>192.168.30.10</code>. A resolução interna de <code>intranet.techsolutions.test</code> pode apresentar breve indisponibilidade de até 2 minutos.
+                        </p>
+                    </li>
+                    <li>
+                        <div class="item-header">
+                            <h3>Uso da Impressora Departamental Compartilhada</h3>
+                            <span class="item-meta">Administrativo • VLAN 10</span>
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--text-secondary);">
+                            A multifuncional <code>HP-LaserJet-Admin</code> (IP fixo <code>192.168.10.10</code>) está disponível para os três setores via roteamento inter-VLAN. Utilize impressão frente e verso sempre que possível e retire documentos confidenciais imediatamente.
+                        </p>
+                    </li>
+                    <li>
+                        <div class="item-header">
+                            <h3>Política de Configuração de Rede nas Estações</h3>
+                            <span class="item-meta">Segurança da Informação</span>
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--text-secondary);">
+                            Os endereços IP estáticos e o servidor DNS primário (<code>192.168.30.10</code>) das 20 estações são padronizados. Alterações manuais de interface de rede devem ser solicitadas exclusivamente à equipe de TI.
+                        </p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Recursos Compartilhados -->
+            <div class="section-block">
+                <h2>Recursos Compartilhados &amp; Acessos Rápidos</h2>
+                <p class="section-desc">Endereços corporativos fixos e pontos de entrada da intranet.</p>
+
+                <dl class="kv-list">
+                    <dt>Impressora Departamental</dt>
+                    <dd>
+                        <code>192.168.10.10</code> (VLAN 10 — Fila <code>\\192.168.10.10\HP-LaserJet-Admin</code>)
+                        &nbsp;<button type="button" class="link-btn" onclick="copyText('192.168.10.10')">Copiar IP</button>
+                    </dd>
+
+                    <dt>Servidor Linux (DNS e HTTP)</dt>
+                    <dd>
+                        <code>192.168.30.10</code> (VLAN 30 — Resolvedor interno e servidor web)
+                        &nbsp;<button type="button" class="link-btn" onclick="copyText('192.168.30.10')">Copiar IP</button>
+                    </dd>
+
+                    <dt>Domínio Interno Intranet</dt>
+                    <dd>
+                        <code>http://intranet.techsolutions.test</code> (Resolvido via CoreDNS)
+                        &nbsp;<button type="button" class="link-btn" onclick="copyText('http://intranet.techsolutions.test')">Copiar URL</button>
+                    </dd>
+
+                    <dt>Acesso Host (Docker)</dt>
+                    <dd>
+                        <code>http://localhost:8080</code> (Mapeamento local para demonstração)
+                        &nbsp;<button type="button" class="link-btn" onclick="copyText('http://localhost:8080')">Copiar URL</button>
+                    </dd>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ABA 2: SETOR ADMINISTRATIVO (VLAN 10 — 5 COLABORADORES)
+             ================================================================== -->
+        <section id="tab-admin" class="tab-panel" role="tabpanel">
+            <div class="page-lead">
+                <span class="eyebrow">VLAN 10 • Sub-rede 192.168.10.0/24 • Gateway 192.168.10.1</span>
+                <h1>Setor Administrativo</h1>
+                <p class="lead-text">
+                    Responsável pelo atendimento inicial ao cliente, cadastro de contratos e ordens de serviço, recepção, compras internas e suporte documental. Opera com 5 estações estáticas (<code>192.168.10.101</code> a <code>192.168.10.105</code>).
+                </p>
+            </div>
+
+            <!-- POPs -->
+            <div class="section-block">
+                <h2>Procedimentos Operacionais Padrão (POPs)</h2>
+                <p class="section-desc">Diretrizes obrigatórias para recepção, cadastro e protocolo de equipamentos.</p>
+
+                <ul class="editorial-list">
+                    <li>
+                        <div class="item-header">
+                            <h3>POP-01 — Recepção e Abertura de Ordem de Serviço (OS)</h3>
+                            <span class="item-meta">Atendimento • Ramal 101/102</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Conferir dados cadastrais do cliente (CPF/CNPJ, telefone e e-mail para envio de laudo e NFS-e).</li>
+                            <li>Registrar número de série, marca/modelo, estado físico e acessórios entregues (fontes, cabos, cases).</li>
+                            <li>Imprimir duas vias da OS na <code>HP-LaserJet-Admin</code>, colher assinatura do cliente e encaminhar o equipamento à bancada de TI (VLAN 30).</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="item-header">
+                            <h3>POP-02 — Cadastro de Clientes e Contratos Recorrentes</h3>
+                            <span class="item-meta">Cadastro • Ramal 103</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Validar situação cadastral e inscrição estadual/municipal antes de liberar faturamento.</li>
+                            <li>Comunicar o Setor Financeiro (ramal 201) imediatamente após a ativação ou alteração de contratos mensais de suporte.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="item-header">
+                            <h3>POP-03 — Protocolo de Documentos e Entrega de Equipamentos</h3>
+                            <span class="item-meta">Recepção • Ramal 101</span>
+                        </div>
+                        <ul class="bullet-list">
+                            <li>Digitalizar notas fiscais físicas recebidas na recepção e arquivar no diretório compartilhado diário.</li>
+                            <li>Exigir assinatura e documento de identificação no Termo de Entrega antes de liberar equipamentos reparados.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Modelos de Documentos -->
+            <div class="section-block">
+                <h2>Modelos e Documentos Padronizados</h2>
+                <p class="section-desc">Formulários internos disponíveis para visualização rápida e cópia.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Documento</th>
+                                <th>Finalidade</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ficha Cadastral de Cliente</strong></td>
+                                <td>Abertura de cadastro PJ/PF para contratos e atendimentos avulsos.</td>
+                                <td><button type="button" class="btn btn-sm" onclick="openDocModal('ficha')">Visualizar</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ordem de Serviço de Manutenção (OS)</strong></td>
+                                <td>Checklist de entrada de hardware encaminhado à bancada de TI.</td>
+                                <td><button type="button" class="btn btn-sm" onclick="openDocModal('os')">Visualizar</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Termo de Entrega de Equipamento</strong></td>
+                                <td>Comprovante assinado de devolução após conclusão técnica.</td>
+                                <td><button type="button" class="btn btn-sm" onclick="openDocModal('termo')">Visualizar</button></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Solicitação de Compra Interna</strong></td>
+                                <td>Requisição de insumos, suprimentos e peças para aprovação financeira.</td>
+                                <td><button type="button" class="btn btn-sm" onclick="openDocModal('compra')">Visualizar</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Impressora Compartilhada -->
+            <div class="section-block">
+                <h2>Impressora Departamental Compartilhada</h2>
+                <p class="section-desc">Parâmetros de rede e gestão de suprimentos do equipamento instalado na VLAN 10.</p>
+
+                <dl class="kv-list">
+                    <dt>Endereço IP Fixo</dt>
+                    <dd><code>192.168.10.10</code> (VLAN 10 — Administrativo)</dd>
+
+                    <dt>Caminho da Fila de Rede</dt>
+                    <dd>
+                        <code>\\192.168.10.10\HP-LaserJet-Admin</code>
+                        &nbsp;<button type="button" class="link-btn" onclick="copyText('\\\\192.168.10.10\\HP-LaserJet-Admin')">Copiar caminho</button>
+                    </dd>
+
+                    <dt>Cota Mensal por Setor</dt>
+                    <dd>Administrativo: 1.500 págs • Financeiro: 1.200 págs • TI: 800 págs</dd>
+
+                    <dt>Reposição de Suprimentos</dt>
+                    <dd>Solicitar toner e papel A4 ao almoxarifado administrativo (ramal 104) quando o nível atingir 15%.</dd>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ABA 3: SETOR FINANCEIRO (VLAN 20 — 5 COLABORADORES)
+             ================================================================== -->
+        <section id="tab-fin" class="tab-panel" role="tabpanel">
+            <div class="page-lead">
+                <span class="eyebrow">VLAN 20 • Sub-rede 192.168.20.0/24 • Gateway 192.168.20.1</span>
+                <h1>Setor Financeiro</h1>
+                <p class="lead-text">
+                    Responsável pelo faturamento de contratos, emissão de notas fiscais (NFS-e/NF-e), contas a pagar e a receber, folha salarial e controle orçamentário. Opera com 5 estações isoladas (<code>192.168.20.101</code> a <code>192.168.20.105</code>).
+                </p>
+            </div>
+
+            <!-- Calendário Fiscal -->
+            <div class="section-block">
+                <h2>Calendário de Fechamento &amp; Rotinas Fiscais</h2>
+                <p class="section-desc">Cronograma mensal de corte e processamento financeiro para toda a empresa.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prazo Mensal</th>
+                                <th>Atividade / Rotina</th>
+                                <th>Responsável</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dia 05</strong></td>
+                                <td>Pagamento da folha salarial e recolhimento de encargos trabalhistas.</td>
+                                <td>Assistente Fiscal/Folha (Ramal 204)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dia 10</strong></td>
+                                <td>Emissão de NFS-e referente aos contratos recorrentes de suporte técnico.</td>
+                                <td>Faturamento (Ramal 201)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dias 15 e 30</strong></td>
+                                <td>Janelas oficiais de liquidação de pagamentos a fornecedores homologados.</td>
+                                <td>Contas a Pagar (Ramal 202)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dia 25</strong></td>
+                                <td>Data limite para entrega de notas fiscais de compra e pedidos de reembolso técnico.</td>
+                                <td>Todos os Setores</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Último dia útil</strong></td>
+                                <td>Fechamento de ponto, conciliação bancária e consolidação do DRE mensal.</td>
+                                <td>Coordenação Financeira (Ramal 205)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Políticas de Aprovação -->
+            <div class="section-block">
+                <h2>Alçadas de Aprovação &amp; Reembolso</h2>
+                <p class="section-desc">Regras internas para aquisição de equipamentos, peças e prestação de contas.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Faixa de Valor</th>
+                                <th>Documentação Exigida</th>
+                                <th>Instância Aprovadora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Até R$ 500,00</td>
+                                <td>Solicitação interna + nota fiscal nominal</td>
+                                <td>Supervisor do Setor Solicitante</td>
+                            </tr>
+                            <tr>
+                                <td>R$ 500,01 a R$ 3.000,00</td>
+                                <td>Mínimo de 3 cotações formais de fornecedores</td>
+                                <td>Coordenação Financeira (Ramal 205)</td>
+                            </tr>
+                            <tr>
+                                <td>Acima de R$ 3.000,00</td>
+                                <td>3 cotações formais + parecer técnico da TI</td>
+                                <td>Diretoria Executiva</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout info">
+                    <strong>Reembolso de deslocamento técnico:</strong> Anexar cupom fiscal emitido no CNPJ da TechSolutions acompanhado do número da Ordem de Serviço atendida até o dia 25 para crédito no 1º dia útil seguinte.
+                </div>
+            </div>
+
+            <!-- Segurança VLAN 20 -->
+            <div class="section-block">
+                <h2>Isolamento e Segurança da VLAN 20</h2>
+                <p class="section-desc">Controles de rede aplicados às estações financeiras (<code>192.168.20.101</code> a <code>.105</code>).</p>
+
+                <ul class="bullet-list">
+                    <li><strong>Segmentação de Camada 2/3:</strong> As estações do Financeiro operam exclusivamente na VLAN 20, bloqueando acessos diretos não autorizados originados de estações de outros setores.</li>
+                    <li><strong>Impressão Inter-VLAN Controlada:</strong> O envio de documentos para <code>192.168.10.10</code> (VLAN 10) ocorre via gateway <code>192.168.20.1</code> restrito à porta de impressão TCP/9100.</li>
+                    <li><strong>Resolução DNS Corporativa:</strong> Todas as consultas para sistemas bancários e portais fiscais passam pelo resolvedor interno <code>192.168.30.10</code>.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ABA 4: SETOR DE TI & SUPORTE (VLAN 30 — 10 COLABORADORES)
+             ================================================================== -->
+        <section id="tab-ti" class="tab-panel" role="tabpanel">
+            <div class="page-lead">
+                <span class="eyebrow">VLAN 30 • Sub-rede 192.168.30.0/24 • Gateway 192.168.30.1</span>
+                <h1>Setor de TI, Desenvolvimento &amp; Suporte</h1>
+                <p class="lead-text">
+                    Responsável pelo desenvolvimento de sistemas, bancada de manutenção de computadores, administração da rede LAN e suporte interno aos usuários. Conta com 10 estações (<code>192.168.30.101</code> a <code>192.168.30.110</code>) e o servidor Linux corporativo (<code>192.168.30.10</code>).
+                </p>
+            </div>
+
+            <!-- SLA Helpdesk -->
+            <div class="section-block">
+                <h2>Acordo de Nível de Serviço (SLA Helpdesk Interno)</h2>
+                <p class="section-desc">Tempos de resposta e solução para incidentes registrados pelos colaboradores (Ramal 300).</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prioridade</th>
+                                <th>Cenário de Atendimento</th>
+                                <th>Primeira Resposta</th>
+                                <th>Solução Alvo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Crítica</strong></td>
+                                <td>Indisponibilidade de rede/VLAN, falha no DNS ou servidor Linux offline.</td>
+                                <td>Até 10 min</td>
+                                <td>Até 1 hora</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Alta</strong></td>
+                                <td>Estação de trabalho inoperante ou falha na impressora <code>192.168.10.10</code>.</td>
+                                <td>Até 30 min</td>
+                                <td>Até 4 horas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Normal</strong></td>
+                                <td>Instalação de software homologado, criação de conta ou ajuste de perfil.</td>
+                                <td>Até 2 horas</td>
+                                <td>Até 24 horas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Formulário de Abertura de Chamado -->
+            <div class="section-block">
+                <h2>Registrar Chamado Interno</h2>
+                <p class="section-desc">Simulação de abertura de solicitação técnica na fila do suporte interno.</p>
+
+                <form id="ticket-form" style="margin-bottom:1.5rem;">
+                    <div class="form-grid">
+                        <div>
+                            <label class="form-label" for="tk-solicitante">Solicitante / Estação</label>
+                            <input type="text" id="tk-solicitante" class="form-control" placeholder="Ex: Ana Paula (192.168.10.101)" required>
+                        </div>
+                        <div>
+                            <label class="form-label" for="tk-setor">Setor / VLAN</label>
+                            <select id="tk-setor" class="form-control">
+                                <option value="Administrativo (VLAN 10)">Administrativo (VLAN 10)</option>
+                                <option value="Financeiro (VLAN 20)">Financeiro (VLAN 20)</option>
+                                <option value="TI (VLAN 30)">TI (VLAN 30)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div>
+                            <label class="form-label" for="tk-prioridade">Prioridade</label>
+                            <select id="tk-prioridade" class="form-control">
+                                <option value="Normal">Normal</option>
+                                <option value="Alta">Alta</option>
+                                <option value="Crítica">Crítica</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label" for="tk-assunto">Resumo do Problema</label>
+                            <input type="text" id="tk-assunto" class="form-control" placeholder="Ex: Mapeamento fila HP-LaserJet-Admin" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar Chamado</button>
+                </form>
+
+                <h3>Últimos Chamados na Fila</h3>
+                <ul id="ticket-list" class="editorial-list" style="margin-top:0.5rem;">
+                    <li>
+                        <div class="item-header">
+                            <strong>#HD-1042 — Configuração de perfil de impressão VLAN 20</strong>
+                            <span class="item-meta" style="color:var(--status-ok);">Concluído</span>
+                        </div>
+                        <div class="item-meta">Financeiro (192.168.20.102) • Prioridade: Normal</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Rotinas Técnicas & Ambiente Docker -->
+            <div class="section-block">
+                <h2>Procedimentos Técnicos &amp; Ambiente Docker</h2>
+                <p class="section-desc">Diretrizes de manutenção, backup e parâmetros da demonstração em containers.</p>
+
+                <ul class="bullet-list" style="margin-bottom:1.5rem;">
+                    <li><strong>Servidor Linux Corporativo (<code>192.168.30.10</code>):</strong> Executa o serviço DNS interno (zona <code>techsolutions.test</code>) e o servidor web HTTP da intranet na VLAN 30.</li>
+                    <li><strong>Rotina de Backup:</strong> Snapshots diários às 23h00 das zonas DNS, arquivos estáticos da intranet e base de ordens de serviço.</li>
+                    <li><strong>Protocolo de Bancada:</strong> Uso obrigatório de pulseira ESD, diagnóstico de armazenamento/memória, limpeza interna, testes de carga e emissão de laudo antes da devolução ao Administrativo.</li>
+                </ul>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Recurso (Demonstração Docker)</th>
+                                <th>Endereço / Rede</th>
+                                <th>Observação Técnica</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bridge Docker</strong></td>
+                                <td><code>172.28.42.0/24</code></td>
+                                <td>Sub-rede dedicada aos containers do projeto.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Container CoreDNS</strong></td>
+                                <td><code>172.28.42.53</code></td>
+                                <td>Resolve <code>intranet.techsolutions.test</code> para <code>172.28.42.80</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Container Nginx</strong></td>
+                                <td><code>172.28.42.80</code></td>
+                                <td>Hospeda esta página HTML corporativa.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acesso no Navegador Host</strong></td>
+                                <td><code>http://localhost:8080</code></td>
+                                <td>Porta publicada no computador anfitrião.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ABA 5: PLANO DE ENDEREÇAMENTO IP & SEGMENTAÇÃO LÓGICA
+             ================================================================== -->
+        <section id="tab-rede" class="tab-panel" role="tabpanel">
+            <div class="page-lead">
+                <span class="eyebrow">Arquitetura TCP/IP • Máscara 255.255.255.0 (/24)</span>
+                <h1>Plano de Endereçamento IP</h1>
+                <p class="lead-text">
+                    A máscara de cada VLAN é <code>255.255.255.0</code> (<code>/24</code>). Todos os endereços das estações são definidos manualmente de forma estática no projeto lógico da LAN corporativa.
+                </p>
+            </div>
+
+            <!-- Tabela Principal de VLANs -->
+            <div class="section-block">
+                <h2>Sub-redes por Setor</h2>
+                <p class="section-desc">Distribuição de VLANs, redes, gateways, faixas de estações e endereços de broadcast.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>VLAN</th>
+                                <th>Setor</th>
+                                <th>Rede</th>
+                                <th>Gateway</th>
+                                <th>Endereços das Estações</th>
+                                <th>Broadcast</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>10</strong></td>
+                                <td>Administrativo (5)</td>
+                                <td><code>192.168.10.0/24</code></td>
+                                <td><code>192.168.10.1</code></td>
+                                <td><code>192.168.10.101</code> a <code>192.168.10.105</code></td>
+                                <td><code>192.168.10.255</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>20</strong></td>
+                                <td>Financeiro (5)</td>
+                                <td><code>192.168.20.0/24</code></td>
+                                <td><code>192.168.20.1</code></td>
+                                <td><code>192.168.20.101</code> a <code>192.168.20.105</code></td>
+                                <td><code>192.168.20.255</code></td>
+                            </tr>
+                            <tr>
+                                <td><strong>30</strong></td>
+                                <td>TI (10)</td>
+                                <td><code>192.168.30.0/24</code></td>
+                                <td><code>192.168.30.1</code></td>
+                                <td><code>192.168.30.101</code> a <code>192.168.30.110</code></td>
+                                <td><code>192.168.30.255</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recursos Fixos -->
+            <div class="section-block">
+                <h2>Recursos Fixos Corporativos</h2>
+                <p class="section-desc">Servidores e periféricos compartilhados com endereçamento IP reservado.</p>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Recurso Fixo</th>
+                                <th>Endereço Corporativo</th>
+                                <th>VLAN</th>
+                                <th>Serviços / Portas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Impressora</strong></td>
+                                <td><code>192.168.10.10</code></td>
+                                <td>10 (Administrativo)</td>
+                                <td>Impressão em rede (TCP/9100, IPP)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Servidor Linux (DNS e HTTP)</strong></td>
+                                <td><code>192.168.30.10</code></td>
+                                <td>30 (TI)</td>
+                                <td>DNS (UDP/TCP 53) e Intranet HTTP (TCP 80)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Explicação DNS LAN vs Docker -->
+            <div class="section-block">
+                <h2>Resolução DNS: LAN Corporativa vs. Demonstração Docker</h2>
+                <p class="section-desc">Relação entre o endereçamento projetado para o escritório e o ambiente containerizado.</p>
+
+                <p style="font-size:0.92rem;color:var(--text-secondary);margin-bottom:1rem;">
+                    Na LAN corporativa, as estações consultam o resolvedor em <code>192.168.30.10</code>, que retorna o endereço do servidor da intranet para o nome interno <code>intranet.techsolutions.test</code> e encaminha consultas externas ao resolvedor definido para a empresa.
+                </p>
+
+                <div style="margin-bottom:1rem;">
+                    <span class="item-meta">1. Fluxo na LAN Corporativa (Projeto Lógico)</span>
+                    <div class="flow-line">Estação (192.168.x.101–110) ──▶ Servidor Linux DNS (192.168.30.10:53) ──▶ Intranet HTTP (192.168.30.10:80)</div>
+                </div>
+
+                <div>
+                    <span class="item-meta">2. Fluxo na Bridge Docker (Demonstração Prática)</span>
+                    <div class="flow-line">Host (http://localhost:8080) ──▶ CoreDNS (172.28.42.53) [Registro A] ──▶ Nginx (172.28.42.80)</div>
+                </div>
+
+                <div class="callout" style="margin-top:1rem;">
+                    O registro <code>A</code> de <code>intranet.techsolutions.test</code> aponta para o Nginx (<code>172.28.42.80</code>) dentro da bridge Docker <code>172.28.42.0/24</code>. Os endereços <code>192.168.*</code> pertencem ao projeto da LAN corporativa.
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             ABA 6: DIRETÓRIO DE ESTAÇÕES, RAMAIS E IPs (BUSCA EM TEMPO REAL)
+             ================================================================== -->
+        <section id="tab-diretorio" class="tab-panel" role="tabpanel">
+            <div class="page-lead">
+                <span class="eyebrow">Inventário de Estações e Contatos</span>
+                <h1>Diretório Corporativo</h1>
+                <p class="lead-text">
+                    Lista completa dos 20 colaboradores (5 Administrativo, 5 Financeiro, 10 TI), suas respectivas estações de trabalho estáticas, ramais internos e os 2 recursos fixos da rede.
+                </p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <input type="text" id="dir-search" class="form-control" placeholder="Filtrar por nome, cargo, ramal ou IP..." aria-label="Buscar no diretório">
+                </div>
+                <div class="filter-tabs">
+                    <button type="button" class="filter-chip active" data-filter="ALL">Todos (22)</button>
+                    <button type="button" class="filter-chip" data-filter="VLAN 10">VLAN 10 (6)</button>
+                    <button type="button" class="filter-chip" data-filter="VLAN 20">VLAN 20 (5)</button>
+                    <button type="button" class="filter-chip" data-filter="VLAN 30">VLAN 30 (11)</button>
+                </div>
+            </div>
+
+            <div class="item-meta" id="dir-counter" style="margin-bottom:0.75rem;">Exibindo 22 de 22 registros</div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Host</th>
+                            <th>Colaborador / Recurso</th>
+                            <th>Cargo / Função</th>
+                            <th>Setor</th>
+                            <th>VLAN</th>
+                            <th>Endereço IP</th>
+                            <th>Ramal</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="directory-tbody">
+                        <!-- Preenchido via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================================
+         MODAL MINIMALISTA DE VISUALIZAÇÃO DE MODELOS (ADMINISTRATIVO)
+         ====================================================================== -->
+    <div id="doc-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title">
+        <div class="modal-dialog">
+            <div class="modal-head">
+                <strong id="modal-doc-title" style="font-size:0.92rem;">Modelo de Documento</strong>
+                <button type="button" class="btn btn-sm" onclick="closeDocModal()">Fechar</button>
+            </div>
+            <div class="modal-body">
+                <pre id="modal-doc-content" class="pre-doc"></pre>
+                <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1rem;">
+                    <button type="button" class="btn btn-sm" onclick="closeDocModal()">Cancelar</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="modal-copy-btn">Copiar texto</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Discreto -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ======================================================================
+         RODAPÉ INSTITUCIONAL
+         ====================================================================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>TechSolutions Informática Ltda. — Intranet Corporativa</div>
+            <div><code>intranet.techsolutions.test</code> • Redes de Computadores II (2026.2)</div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         JAVASCRIPT PURO
+         ====================================================================== -->
+    <script>
+        // 1. Navegação por Abas
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        function switchTab(targetId) {
+            tabButtons.forEach(btn => {
+                const active = btn.getAttribute('data-tab') === targetId;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
+
+            tabPanels.forEach(panel => {
+                panel.classList.toggle('active', panel.id === targetId);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        // 2. Utilitário de Cópia e Notificação
+        let toastTimer = null;
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        function copyText(text) {
+            try {
+                const el = document.createElement('textarea');
+                el.value = text;
+                el.setAttribute('readonly', '');
+                el.style.position = 'absolute';
+                el.style.left = '-9999px';
+                document.body.appendChild(el);
+                el.select();
+                el.setSelectionRange(0, 99999);
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                showToast('Copiado: ' + text);
+            } catch (e) {
+                showToast(text);
+            }
+        }
+
+        // 3. Modelos de Documentos do Setor Administrativo
+        const docTemplates = {
+            ficha: {
+                title: 'Ficha Cadastral de Cliente — TechSolutions Informática',
+                content: `TECHSOLUTIONS INFORMÁTICA LTDA. — FICHA CADASTRAL DE CLIENTE
+-----------------------------------------------------------------
+Razão Social / Nome Completo: ___________________________________
+CNPJ / CPF: _______________________ Inscrição Estadual: _________
+Endereço Comercial: _____________________________________________
+Contato Principal: ______________________ Telefone: _____________
+E-mail para envio de NFS-e / OS: ________________________________
+Modalidade: [ ] Contrato Mensal Suporte   [ ] Atendimento Avulso
+Responsável pelo Cadastro (VLAN 10): ____________________________`
+            },
+            os: {
+                title: 'Ordem de Serviço de Manutenção (OS) — Bancada TI',
+                content: `ORDEM DE SERVIÇO Nº ______ / 2026 — TECHSOLUTIONS INFORMÁTICA
+-----------------------------------------------------------------
+Cliente: ______________________________ Telefone: _______________
+Equipamento: [ ] Notebook  [ ] Desktop  [ ] Servidor  [ ] Outro
+Marca / Modelo: _______________________ Nº Série: _______________
+Acessórios entregues: [ ] Fonte/Carregador  [ ] Case  [ ] Nenhum
+Defeito Relatado pelo Cliente:
+_________________________________________________________________
+Encaminhado para Bancada TI (VLAN 30) em: ___/___/2026 às ___:___`
+            },
+            termo: {
+                title: 'Termo de Entrega e Devolução de Equipamento',
+                content: `TERMO DE ENTREGA DE EQUIPAMENTO — TECHSOLUTIONS INFORMÁTICA
+-----------------------------------------------------------------
+Referência OS Nº: ________ / 2026
+Declaro ter recebido da TechSolutions Informática o equipamento
+descrito na Ordem de Serviço acima, devidamente testado e em
+pleno funcionamento após manutenção técnica.
+
+Data de Retirada: ___/___/2026   Hora: ___:___
+Assinatura do Cliente / Portador: _______________________________
+Conferido por (Recepção VLAN 10): _______________________________`
+            },
+            compra: {
+                title: 'Solicitação de Compra Interna — Suprimentos e Hardware',
+                content: `SOLICITAÇÃO DE COMPRA INTERNA — TECHSOLUTIONS INFORMÁTICA
+-----------------------------------------------------------------
+Setor Solicitante: [ ] Administrativo  [ ] Financeiro  [ ] TI
+Solicitante: __________________________ Ramal: __________________
+Descrição do Item / Peça / Suprimento:
+1. ____________________________________ Qtd: ____
+2. ____________________________________ Qtd: ____
+Justificativa Operacional: ______________________________________
+Aprovação Financeiro (VLAN 20): _________________________________`
+            }
+        };
+
+        let currentModalContent = '';
+
+        function openDocModal(key) {
+            const doc = docTemplates[key];
+            if (!doc) return;
+            document.getElementById('modal-doc-title').textContent = doc.title;
+            document.getElementById('modal-doc-content').textContent = doc.content;
+            currentModalContent = doc.content;
+            document.getElementById('doc-modal').classList.add('open');
+        }
+
+        function closeDocModal() {
+            document.getElementById('doc-modal').classList.remove('open');
+        }
+
+        document.getElementById('modal-copy-btn').addEventListener('click', () => {
+            copyText(currentModalContent);
+            closeDocModal();
+        });
+
+        document.getElementById('doc-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'doc-modal') closeDocModal();
+        });
+
+        // 4. Formulário Interativo de Helpdesk (Setor de TI)
+        let ticketCounter = 1043;
+        document.getElementById('ticket-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const solicitante = document.getElementById('tk-solicitante').value.trim();
+            const setor = document.getElementById('tk-setor').value;
+            const prioridade = document.getElementById('tk-prioridade').value;
+            const assunto = document.getElementById('tk-assunto').value.trim();
+
+            if (!solicitante || !assunto) return;
+
+            let colorVar = 'var(--text-muted)';
+            if (prioridade === 'Crítica') colorVar = 'var(--status-danger)';
+            if (prioridade === 'Alta') colorVar = 'var(--status-warn)';
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <div class="item-header">
+                    <strong>#HD-${ticketCounter++} — ${escapeHtml(assunto)}</strong>
+                    <span class="item-meta" style="color:${colorVar};">${escapeHtml(prioridade)} • Aberto</span>
+                </div>
+                <div class="item-meta">${escapeHtml(solicitante)} • ${escapeHtml(setor)}</div>
+            `;
+
+            const list = document.getElementById('ticket-list');
+            list.insertBefore(li, list.firstChild);
+            this.reset();
+            showToast('Chamado registrado na fila da TI.');
+        });
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // 5. Diretório Completo (20 Estações + 2 Recursos Fixos)
+        const directoryData = [
+            { host: 'IMP-ADMIN-01', name: 'Impressora Departamental HP', role: 'Impressão compartilhada', sector: 'Administrativo', vlan: 'VLAN 10', ip: '192.168.10.10', ramal: '—', isResource: true },
+            { host: 'EST-ADM-01', name: 'Ana Paula Ferreira', role: 'Recepcionista / Atendimento', sector: 'Administrativo', vlan: 'VLAN 10', ip: '192.168.10.101', ramal: '101' },
+            { host: 'EST-ADM-02', name: 'Bruno Henrique Costa', role: 'Assistente de Cadastro e OS', sector: 'Administrativo', vlan: 'VLAN 10', ip: '192.168.10.102', ramal: '102' },
+            { host: 'EST-ADM-03', name: 'Camila Rodrigues Lima', role: 'Analista de Contratos', sector: 'Administrativo', vlan: 'VLAN 10', ip: '192.168.10.103', ramal: '103' },
+            { host: 'EST-ADM-04', name: 'Daniela Souza Martins', role: 'Assistente de Compras', sector: 'Administrativo', vlan: 'VLAN 10', ip: '192.168.10.104', ramal: '104' },
+            { host: 'EST-ADM-05', name: 'Eduardo Almeida Rocha', role: 'Coordenador Administrativo', sector: 'Administrativo', vlan: 'VLAN 10', ip: '192.168.10.105', ramal: '105' },
+
+            { host: 'EST-FIN-01', name: 'Fernanda Gomes Silva', role: 'Analista de Faturamento', sector: 'Financeiro', vlan: 'VLAN 20', ip: '192.168.20.101', ramal: '201' },
+            { host: 'EST-FIN-02', name: 'Gabriel Oliveira Santos', role: 'Analista de Contas a Pagar', sector: 'Financeiro', vlan: 'VLAN 20', ip: '192.168.20.102', ramal: '202' },
+            { host: 'EST-FIN-03', name: 'Helena Pereira Nunes', role: 'Analista de Contas a Receber', sector: 'Financeiro', vlan: 'VLAN 20', ip: '192.168.20.103', ramal: '203' },
+            { host: 'EST-FIN-04', name: 'Igor Mendes Carvalho', role: 'Assistente Fiscal e Folha', sector: 'Financeiro', vlan: 'VLAN 20', ip: '192.168.20.104', ramal: '204' },
+            { host: 'EST-FIN-05', name: 'Juliana Ribeiro Castro', role: 'Coordenadora Financeira', sector: 'Financeiro', vlan: 'VLAN 20', ip: '192.168.20.105', ramal: '205' },
+
+            { host: 'SRV-LINUX-01', name: 'Servidor Linux (DNS e HTTP)', role: 'CoreDNS + Web Intranet', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.10', ramal: '—', isResource: true },
+            { host: 'EST-TI-01', name: 'Lucas Vieira Andrade', role: 'Suporte Técnico N1', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.101', ramal: '301' },
+            { host: 'EST-TI-02', name: 'Mariana Costa Barros', role: 'Suporte Técnico N2', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.102', ramal: '302' },
+            { host: 'EST-TI-03', name: 'Nathan Araújo Dias', role: 'Manutenção de Hardware', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.103', ramal: '303' },
+            { host: 'EST-TI-04', name: 'Otávio Ramos Teixeira', role: 'Técnico de Bancada', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.104', ramal: '304' },
+            { host: 'EST-TI-05', name: 'Patrícia Lopes Moreira', role: 'Administradora de Redes', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.105', ramal: '305' },
+            { host: 'EST-TI-06', name: 'Rafael Cardoso Pinto', role: 'Desenvolvedor Back-end', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.106', ramal: '306' },
+            { host: 'EST-TI-07', name: 'Sabrina Azevedo Cunha', role: 'Desenvolvedora Front-end', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.107', ramal: '307' },
+            { host: 'EST-TI-08', name: 'Thiago Nogueira Melo', role: 'Desenvolvedor Full-Stack', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.108', ramal: '308' },
+            { host: 'EST-TI-09', name: 'Vanessa Freitas Correia', role: 'Analista de QA e Testes', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.109', ramal: '309' },
+            { host: 'EST-TI-10', name: 'William Barbosa Monteiro', role: 'Gerente de TI e Projetos', sector: 'TI', vlan: 'VLAN 30', ip: '192.168.30.110', ramal: '310' }
+        ];
+
+        let activeVlanFilter = 'ALL';
+        const tbody = document.getElementById('directory-tbody');
+        const dirSearch = document.getElementById('dir-search');
+        const dirCounter = document.getElementById('dir-counter');
+
+        function renderDirectory() {
+            const query = dirSearch.value.toLowerCase().trim();
+            const filtered = directoryData.filter(item => {
+                const matchesVlan = activeVlanFilter === 'ALL' || item.vlan === activeVlanFilter;
+                const haystack = `${item.host} ${item.name} ${item.role} ${item.sector} ${item.vlan} ${item.ip} ${item.ramal}`.toLowerCase();
+                return matchesVlan && haystack.includes(query);
+            });
+
+            dirCounter.textContent = `Exibindo ${filtered.length} de ${directoryData.length} registros`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" style="color:var(--text-muted);padding:1.5rem 0;">Nenhum registro encontrado para o filtro informado.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr>
+                    <td class="mono" style="font-size:0.8rem;color:var(--text-secondary);">${item.host}</td>
+                    <td><strong>${item.name}</strong>${item.isResource ? ' <span class="item-meta">(Recurso fixo)</span>' : ''}</td>
+                    <td style="color:var(--text-secondary);">${item.role}</td>
+                    <td>${item.sector}</td>
+                    <td style="font-size:0.82rem;">${item.vlan}</td>
+                    <td><code>${item.ip}</code></td>
+                    <td>${item.ramal}</td>
+                    <td style="text-align:right;"><button type="button" class="link-btn" onclick="copyText('${item.ip}')">Copiar IP</button></td>
+                </tr>
+            `).join('');
+        }
+
+        dirSearch.addEventListener('input', renderDirectory);
+
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeVlanFilter = btn.getAttribute('data-filter');
+                renderDirectory();
+            });
+        });
+
+        renderDirectory();
+    </script>
 </body>
 </html>
