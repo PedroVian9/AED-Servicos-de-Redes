@@ -16,7 +16,7 @@ fi
 
 printf '\nTeste HTTP http://%s/\n' "$nome"
 pagina=$(wget -T 5 -qO- "http://$nome/")
-if ! printf '%s\n' "$pagina" | grep -Fq 'Intranet da TechSolutions'; then
+if ! printf '%s\n' "$pagina" | grep -Fq 'TechSolutions Informática'; then
     printf 'O servidor retornou uma página diferente da intranet.\n' >&2
     exit 1
 fi
