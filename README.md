@@ -22,7 +22,17 @@ docker compose up -d
 docker compose run --rm cliente
 ```
 
-O cliente consulta o CoreDNS e abre a intranet por nome. Abra [a intranet no navegador](http://localhost:8080) para conferir a apresentação da página no computador que hospeda o laboratório.
+O cliente consulta o CoreDNS e abre a intranet por nome na rede do Docker. No Windows, abra [a intranet no navegador](http://localhost:8080) pela porta publicada pelo Nginx.
+
+Para usar `intranet.techsolutions.test` também no navegador do Windows, abra `C:\Windows\System32\drivers\etc\hosts` em um editor executado como administrador e adicione esta linha:
+
+```text
+127.0.0.1 intranet.techsolutions.test
+```
+
+Depois de salvar, acesse [http://intranet.techsolutions.test:8080/](http://intranet.techsolutions.test:8080/). O arquivo `hosts` resolve o nome para o endereço local do Windows. O comando `docker compose run --rm cliente` continua sendo a validação do CoreDNS.
+
+Para encerrar o laboratório:
 
 ```console
 docker compose down
