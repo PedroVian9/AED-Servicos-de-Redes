@@ -17,7 +17,7 @@
 ## Conferência antes da entrega
 
 - [ ] Otavio salva a simulação e verifica a topologia, o trunk e o roteamento.
-- [ ] Guilherme confere se a simulação usa os gateways e endereços documentados.
+- [x] Guilherme confere se a simulação usa os gateways e endereços documentados.
 - [x] Pedro registra a execução do teste integrado de DNS e HTTP em [evidências](../evidencias/README.md).
-- [ ] Maria Luisa finaliza o conteúdo da intranet e captura a página.
+- [x] Maria Luisa finaliza o conteúdo da intranet e captura a página.
 - [ ] O grupo ensaia a apresentação e confere o link público antes de informá-lo no AVA/Teams, se optar pela entrega por GitHub.
